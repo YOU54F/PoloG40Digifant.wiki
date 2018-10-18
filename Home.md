@@ -26,7 +26,7 @@ A collation of technical information about the supercharged polo G40 and its Dig
 
 
 # G40 ECU Info 
- - G40 Stock ecu's uses 27C256 Eprom 28 pin DIP. 
+ - G40 Stock ecu uses a 27C256 Eprom 28 pin DIP. 
  - It can only be erased by shining UV light on its glass window (that should be covered by a sticker) on top of the chip. 
  - The eprom connects to two other chips that are motorolas the're model numbers are: MC68HC11A1 and MC68HC25
  - Original Bin File 
