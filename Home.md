@@ -2,18 +2,18 @@
 
 A collation of technical information about the supercharged polo G40 and its Digifant-1 controller.
 
-- G40 Chip Info [#g40-ecu-info](#g40-ecu-info)
-- G40 Tuning Info
-- Digifant Modders
-- Technical Documentation
-- Troubleshooting
+- [G40 ECU Info](#G40-ECU-Info)
+- [G40 Tuning Info](#G40-Tuning-Info)
+- [Digifant Modders](#Digifant-Modders)
+- [Technical Documentation](#Technical-Documentation)
+- [Troubleshooting](#Troubleshooting)
   - Fuel pump primes but no spark when cranking - fried TC1 Transistor
   - Digifant Error Codes
   - VCDS Reading Groups
-- Data Logging
+- [Data Logging](#Data-Logging)
   - K-line
   - KDA's Logging tools
-- G40 ECU Binary Decompiling
+- [G40 ECU Binary Decompiling](#G40-ECU-Binary-Decompiling)
   - Map Locations
   - Ignition
   - RPM Limiter
