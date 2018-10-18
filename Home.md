@@ -7,7 +7,7 @@ A collation of technical information about the supercharged polo G40 and its Dig
 - [Digifant Modders](#digifant-modders)
 - [Technical Documentation](#technical-documentation)
 - [Troubleshooting](#troubleshooting)
-  - [Fuel pump primes but no spark when cranking - fried TC1 Transistor](#fuel-pump-primes-but-no-spark-when-cranking---fried-tc1-transistor)
+  - [Fuel pump primes but no spark when cranking - fried TC1 Transistor](#common-g40-ecu-fault---no-start)
   - [Digifant Error Codes](#digifant-error-codes)
   - [VCDS Reading Groups](#vcds-reading-groups)
 - [Data Logging](#data-logging)
@@ -17,12 +17,12 @@ A collation of technical information about the supercharged polo G40 and its Dig
   - [Map Locations](#map-locations)
   - [Ignition](#ignition)
   - [RPM Limiter](#rpm-limiter)
-  - [RPM Scalar map](#rpm-Scalar-map)
-  - [Load](#Load)
+  - [RPM Scalar map](#rpm-scalar-map)
+  - [Load](#load)
   - [Boost reduction by ISV](#boost-reduction-by-isv)
-  - [G60 Triple Timing Maps Mods - Digilag, OpenLoop Lambda, ISV disable](#g60-Triple-timing-maps-mods---digilag,-openloop-lambda,-isv-disable)
+  - [G60 Triple Timing Maps Mods - Digilag, OpenLoop Lambda, ISV disable](g60-triple-timing-maps-mods---digilag-openloop-lambda-isv-disable)
   - [SNS G60 Digilag removal analysis](#sns-g60-digilag-removal-analysis)
-  - [SNS G40 Digilag custom code](#sns-g40-digilag custom-code)
+  - [SNS G40 Digilag custom code](#sns-g40-digilag-custom-code)
 
 
 # G40 ECU Info 
