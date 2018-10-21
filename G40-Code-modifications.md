@@ -71,3 +71,70 @@ RESERVED:59E6                 nop                     ; No Operation
 
 ```
 
+## Set WOT flag without delay
+
+Stock code calls the function 'Switches_XX_and_FT' at line 593C
+
+```
+RESERVED:593C                 jsr     Switches_XX_and_FT ; Definition mode on Switch Closed Throttle and WOT                          
+```
+
+This call is replaced to a new function called 'EngageWOTifBoostPressureReached', which will call a subroutine within 'Switches_XX_and_FT' when a specified boost level is met.
+
+```
+RESERVED:593C                 jsr     EngageWOTifBoostPressureReached ; Definition mode on Switch Closed Throttle and WOT
+RESERVED:7750 ; =============== S U B R O U T I N E =======================================
+RESERVED:7750
+RESERVED:7750
+RESERVED:7750 EngageWOTifBoostPressureReached:        ; CODE XREF: HOLEon:loc_593CP
+RESERVED:7750                 ldaa    Boost_Pressure_MAP ; MAP sensor in the intake manifold (PE1/AN1)
+RESERVED:7752                 cmpa    #$74 ; 't'      ; Compare accumulator with memory
+RESERVED:7754                 bcc     end_            ; Go to "setWOTswitch" if "Boost_Pressure_Map" > "Constant"
+RESERVED:7756                 jmp     Switches_XX_and_FT ; Jump
+RESERVED:7756 ; ---------------------------------------------------------------------------
+RESERVED:7759                 fcb   1
+RESERVED:775A ; ---------------------------------------------------------------------------
+RESERVED:775A
+RESERVED:775A end_:                                   ; CODE XREF: EngageWOTifBoostPressureReached+4j
+RESERVED:775A                 jmp     setWOTswitch    ; Jump
+RESERVED:775A ; End of function EngageWOTifBoostPressureReached
+RESERVED:775A
+RESERVED:775A ; ---------------------------------------------------------------------------
+
+```
+
+Idle & WOT Switch code
+
+We see here that stock code would go to 59A7, the modified code will aswell, if map sensor level is under the specified value.
+
+If it is above, we call 59AC, here named setWOTswitch. I think there needs to be some additional nop's here in order to fully eliminate the delay
+
+```
+RESERVED:59A7 ; =============== S U B R O U T I N E =======================================
+RESERVED:59A7
+RESERVED:59A7
+RESERVED:59A7 Switches_XX_and_FT:                     ; CODE XREF: EngageWOTifBoostPressureReached+6J
+RESERVED:59A7                 brset   bPress_usr1,y 4 IdleSwitchCheckAndDelay ; branch if WOT switch isn't engaged
+RESERVED:59AC
+RESERVED:59AC setWOTswitch:                           ; CODE XREF: EngageWOTifBoostPressureReached:end_J
+RESERVED:59AC                 bset    RPRIZN_24 8     ; set full throttle switch pressed to true
+RESERVED:59AF                 bclr    RPRIZN_1E 16    ; clear throttle closed flag
+RESERVED:59B2                 clr     byte_B0         ; Clear
+RESERVED:59B5                 bclr    RPRIZN_24 4     ; Clear bit in memory
+RESERVED:59B8                 clr     bDelay_IdleMode ; Counter delay before turning on closed throttle mode
+RESERVED:59BB                 ldd     wDelay_WOT      ; 
+RESERVED:59BD                 beq     loc_59C6        ; Set flag RPRIZN_1E: 3 (a sign FullThrotle + Counter boost time = 0 (ie, pressurization established))
+RESERVED:59BF                 subd    #1              ; Subtract 16 bit
+RESERVED:59C2                 std     wDelay_WOT      ; Boost cut pressure
+RESERVED:59C4                 bra     end_            ; Branch always
+RESERVED:59C6 ; ---------------------------------------------------------------------------
+RESERVED:59C6
+RESERVED:59C6 loc_59C6:                               ; CODE XREF: Switches_XX_and_FT+16j
+RESERVED:59C6                 bset    RPRIZN_1E 8     ; Set flag RPRIZN_1E: 3 (a sign FullThrotle + Counter boost time = 0 (ie, pressurization established))
+RESERVED:59C9                 ldaa    #$FF            ; Load accumulator from memory
+RESERVED:59CB                 staa    bLambdaOnDelay  ; Store accumulator in memory
+RESERVED:59CD
+RESERVED:59CD end_:                                   ; CODE XREF: Switches_XX_and_FT+1Dj
+RESERVED:59CD                 bra     end             ; Branch always
+RESERVED:59CF ; ---------------------------------------------------------------------------
+```
