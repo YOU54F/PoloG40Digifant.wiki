@@ -1,1 +1,12 @@
-fff
+# Data Logging
+ - K-Line / TTL translation ICs ( ST L9636 http://www.st.com/internet/automotive/product/75181.jsp ) and SOIC / DIP adapter sockets at RS Components. 
+   - https://www.st.com/en/automotive-analog-and-power/l9637.html
+ - KDA's Logging tools
+   - https://github.com/AYastrebov/VW_G60
+   - http://nefariousmotorsports.com/forum/index.php?topic=11719.0title=
+   - file list
+     - VW6636_eng.rar=fully decompiled IDA pro IDB file with its matching 3 timing BIN file.
+     - VW6636+usb.rar=modified 3 timing map file that will allow input of innovative LC-1 and live USB data logging
+     - the TOOLS.rar=software created by a russian guy known as KDA for live data logging the ECU and tuning BIN files. (software is in russian though so best of luck with using it.)
+     - images.rar=pictures of how to modify the ECU hardware for live data logging and add the ability to use LC-1 for lambda input.(picture comments are originally in russian and converted them to english with google translate)
+     - TunerPro RT v5 - G60 3 Ignition Map (Marc G60T 2014).xdf=3 timing map XDF from a user on ecuconnections forum
