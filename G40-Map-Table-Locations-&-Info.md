@@ -33,13 +33,12 @@ Ignition_Related1|	x43B9->x43C8|
 |Lambda Upswing|	x43DA->x4319|
 |Lambda Downswing |	x441A->x4459|
 |Startup ISV vs ECT|	x446a->x4479|
-|Coolant Temperat|ure vs Idle 	|
 |Lambda Delay|	x445A->x4469|
 |Boost Cut (No Knock) |	x450F->x4519|
 |Boost Cut (Knock) |	x4520->x4530|
 |ISV Boost Control |	x4531->x4540|
 |WOT Initial Enrichment |	x4541->x4551|
-|Idle Ignition |	x4478->x449A|
+|Idle Ignition |	x447B->x449A|
 |CO Adjustment vs MAP |	x4562->x4572|
 |Rev Limit|	x5BC2->x5BC3|
 	
