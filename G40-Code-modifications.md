@@ -1,6 +1,7 @@
 ## Skip Lambda Fuel Correction at a specified boost pressure
 
-At x646F, stock code would call the MainLambdaCount function. In modified code versions, a new function is created, here called 'SkipLambdaIfBoostPressureReached'
+At x646F, stock code would call the MainLambdaCount function. 
+In modified code versions, a new function is created, here called 'SkipLambdaIfBoostPressureReached'
 
 ```
 RESERVED:6469 loc_6469:                               ; CODE XREF: TinjCount+23j
@@ -19,7 +20,8 @@ RESERVED:6489                 ldaa    #$1E            ; Load accumulator from me
 RESERVED:648B                 staa    byte_53         ; Store accumulator in memory
 ```
 
-In this function, the Boost_Pressure_MAP value is loaded and compared against 0x74. If Boost_Pressure_MAP is greater, we call skipMainLambdaCount and return back to the TinjCount function (in the code block above), otherwise we continue to load the MainLambdaCount, as we want this corrective fuelling at lower boost levels.
+In this function, the Boost_Pressure_MAP value is loaded and compared against 0x74. 
+If Boost_Pressure_MAP is greater, we call skipMainLambdaCount and return back to the TinjCount function (in the code block above), otherwise we continue to load the MainLambdaCount, as we want this corrective fuelling at lower boost levels.
 
 ```
 RESERVED:771F ; =============== S U B R O U T I N E =======================================
