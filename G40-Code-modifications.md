@@ -43,3 +43,31 @@ RESERVED:772D ; ----------------------------------------------------------------
 
 ```
 
+## Remove delay when idle switch engaged
+
+There is a delay induced when the idle switch is engaged (throttle closed) shown in the following code excerpt
+```
+RESERVED:59CF IdleSwitchOrPartLoadCheck:              ; CODE XREF: Switches_XX_and_FTj
+RESERVED:59CF                 bclr    RPRIZN_24 8     ; Reset flag RPRIZN_24: 3 (Full Throttle mode)
+RESERVED:59D2                 bclr    RPRIZN_1E 8     ; Reset flag RPRIZN_1E: 3 (Full Throttle mode steady supercharged)
+RESERVED:59D5                 brset   8,y 16 Part_Load ; Unless IDLE mode, the link
+RESERVED:59DA                 bset    RPRIZN_1E 16    ; 1E:4 (16) -Throttle 1 closed
+RESERVED:59DD                 ldaa    #32             ; Load accumulator from memory
+RESERVED:59DF                 staa    byte_B0         ; Store accumulator in memory
+RESERVED:59E1                 ldaa    bDelay_IdleMode ; Counter delay before turning on closed throttle mode
+RESERVED:59E3                 cmpa    #$18            ; Compare accumulator with memory
+RESERVED:59E5                 bcs     IdleSwitchDelayActivate ; nop this operation to remove the delay invoked after idle switch is activated
+RESERVED:59E7                 bset    RPRIZN_24 4     ; Set bit in memory
+RESERVED:59EA                 bra     loc_59EF        ; Branch always
+RESERVED:59EC ; ---------------------------------------------------------------------------
+RESERVED:59EC
+RESERVED:59EC IdleSwitchDelayActivate:                ; CODE XREF: Switches_XX_and_FT+3Ej
+RESERVED:59EC                 inc     bDelay_IdleMode ; Counter delay before turning on closed throttle mode
+```
+By removing the compare value and branch if carry set instructions, the idle switch mode is engaged instantly rather than waiting on a counter.
+```
+RESERVED:59E5                 nop                     ; No Operation
+RESERVED:59E6                 nop                     ; No Operation
+
+```
+
