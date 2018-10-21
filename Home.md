@@ -2,7 +2,7 @@
 
 A collation of technical information about the supercharged polo G40 and its Digifant-1 controller.
 
-- [G40 ECU Info](/g40-ecu-info)
+- [G40 ECU Info](https://github.com/YOU54F/PoloG40Digifant/wiki/g40-ecu-info)
 - [Binary Decompilation with IDAPro](/Binary-Decompilation-with-IDAPro)
 - [G40 Map table & locations](https://github.com/YOU54F/PoloG40Digifant/wiki/G40-Map-Table-Locations-&-Info)
   - [Map Locations](https://github.com/YOU54F/PoloG40Digifant/wiki/G40-Map-Table-Locations-&-Info#map-locations)
