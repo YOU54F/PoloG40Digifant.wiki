@@ -1,6 +1,5 @@
 ## Map Locations
 
-```
 |Map Table|Location_G40|
 |----|----|
 | Ignition |	x4004->x4103|
@@ -44,7 +43,6 @@ Ignition_Related1|	x43B9->x43C8|
 |CO Adjustment vs MAP |	x4562->x4572|
 |Rev Limit|	x5BC2->x5BC3|
 	
-```
 
 ## Ignition
 
