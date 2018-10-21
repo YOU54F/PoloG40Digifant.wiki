@@ -94,7 +94,8 @@ jmp loc_6D07; jump to the original routine
 fcb $ 39; 9 
 fcb $ 39; 9; only filling material 
 fcb $ 39; 9 
-; -------------------------------------------------- --------------------RESERVED: 5D0C rts; CODE XREF: sub_5D00 + 4 j; 'abbreviation' 
+; -------------------------------------------------- --------------------
+RESERVED: 5D0C rts; 
 ```
 
 with cmpa # $ XX you can set the starting MAP pressure from which the lambda is skipped. or with another mapsensor you have to change accordingly. 
