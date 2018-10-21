@@ -33,117 +33,7 @@ A collation of technical information about the supercharged polo G40 and its Dig
     - http://www.chip-tuner.hu/original_ecu_files/files/VW/VW%20Polo%20G40%20022c-0261.200.330-ori.rar
  - I use a TL866II programmer via usb connection to a laptop to read the eproms available cheaply from online retailers
 
-
-# G40 Tuning Info
-
-- A nice document describing how to use TunerPro for mapping.
-  - https://datenpdf.com/download/custom-mapping-digifant-1-throttle-fuel-injection_pdf
-- To use TunerPro effectively, you need to create a definition file. There is one available here for free the Polo G40 (but you will need to be signed into the forum to download)
-  - http://www.ecuconnections.com/forum/viewtopic.php?f=25&t=83
- - Live Eprom Emulation via Moates Ostrich v2.0
-   - available via h-tune in the uk for £199 
-   - https://h-tune.co.uk/moates-ostrich-2-0-emulator-honda-obd1-ecu-p28-p30-civic-integra/
-   - This will plug directly into the 28 pin chip socket on the g40 ecu and allow to you connect to your laptop via USB and emulates the G40 eprom, allowing you to tune on the fly. 
-   - When you open a particular table ie fuelling or ignition, which are mapped via load sites ( rpm vs map value ), you can set address tracing and see which lookup value the ecu is referencing at any point.. Once you are happy with a map, you save the bin file and write it to a chip and voila one home mapped G40.
-- Twin maps can be written to a 27SF512 chip, and referenced on the fly using a Moates TwoTimer
-   - https://h-tune.co.uk/moates-2timer/
-   - TwoTimer: 27SF512 (00000/0FFFF), 2x256kbit/32kbyte slots, idles in “high position”
-   - 8000/FFFF (initial position)
-   - 0000/7FFF (when switch is grounded)
-
-
-
-# Digifant Modders
- - KDA, a Russian guy who has written his own protocol and software which loads of different features but as it’s in Russian, it’s nails to understand - see KDA logging section for more info.
- - Dominik Gummel from digifant -onlineabstuning. This also includes an Android app as well as pc/Linux flavours. This is tasty as it shows map values, knock flag etc.
-   - Link - http://gummel.net/bofh-ng/en/digifant-1-en/digifant-1-read-live-data-over-serial-k-line
-   - Open source logger supporting k-line with Dominik's modified ecu code  https://github.com/designer2k2/multidisplay
- - DigifantTool by Rafal M. He has built a Bluetooth emulator and also has modified code to output ecu values to tunerpro via an ADX file and a modified bin
-   - Link - https://m.facebook.com/tuningtool/
-
-
-# Technical Documentation
-
-- Near full list of Volkswagen Self Study Programs - http://www.volkspage.net/technik/ssp/index1_eng.php 
-- G40 supercharger - http://www.volkspage.net/technik/ssp/ssp/SSP_79.PDF
-- G60 supercharger - http://www.volkspage.net/technik/ssp/ssp/SSP_103.PDF
-- Digifant  - http://www.volkspage.net/technik/ssp/ssp/SSP_87.PDF
-- Lambda probe and map sensor with digifant control and function - http://www.volkspage.net/technik/ssp/ssp/SSP_110.PDF
-
-
-# Troubleshooting
-
-### Common G40 ECU Fault - No start
-   - https://www.clubpolo.co.uk/topic/110223-g40-ecu-problem/?tab=comments#comment-1053151
-
-The ECU primes the fuel pump when it is first powered up so that means the processor and 'chip' are working OK. (It also means that both relays associated with the ECU are OK). 
-There are various drive transistors and interface chips for the sensors inside the ECU. The only things that should stop the ignition firing are a problem with the connection/interface from the hall sensor or the drive to the coil/amp. I think it would still run if any of the other sensors have problems as the ECU can detect that. The hall sensor triggers the ECU to fire the injectors and fire the ignition. To check the hall sensor is OK see if the injectors are opening when you crank the engine over - easiest to see if there is fuel in the cylinders after you've cranked it over for a while. If that works it's hopefully just the drive transistor for the coil/amp unit.
-
-The transistor to change is marked TC1 on the circuit board (it's a D shaped black thing with 3 wires). The transistor type is BC337.
-
-
-### Digifant Error Codes
-```
-
-
-0523   Intake air temp sensor
-0521   CO Fuel Trim Pot
-0522   Engine coolant Temp sender
-0519   Manfold absolute pressure sensor
-0537   Oxygen sensor regulation
-0525   Oxygen sensor
-0524   Knock sensor
-
-```
-
-### VCDS Reading Groups
-```
-
-
-display group 01
-1 coolant temp (blue temp sensor)
-2 engine speed (RPM, from the hall sensor)
-3 lambda signal
-4 injection period
-
-02
-
-1 coolant temp (blue temp sensor)
-2 engine speed (RPM, from the hall sensor)
-3 not for service dept (seems to be ignition advance, units in BTDC anyway)
-4 engine load (map sensor)
-
-03
-
-coolant temp (blue temp sensor)
-engine speed (RPM, from the hall sensor)
-not for service dept (this appears to be inlet temp)
-c0 pot voltage
-
-04 the same as 03
-coolant temp
-not for service dept (seems to be inlet temp)
-not for service dept (seems to be a temperature but not sure what)
-not for service dept (seems to be battery voltage)
-
-```
-
-# Data Logging
- - K-Line / TTL translation ICs ( ST L9636 http://www.st.com/internet/automotive/product/75181.jsp ) and SOIC / DIP adapter sockets at RS Components. 
-   - https://www.st.com/en/automotive-analog-and-power/l9637.html
- - KDA's Logging tools
-   - https://github.com/AYastrebov/VW_G60
-   - http://nefariousmotorsports.com/forum/index.php?topic=11719.0title=
-   - file list
-     - VW6636_eng.rar=fully decompiled IDA pro IDB file with its matching 3 timing BIN file.
-     - VW6636+usb.rar=modified 3 timing map file that will allow input of innovative LC-1 and live USB data logging
-     - the TOOLS.rar=software created by a russian guy known as KDA for live data logging the ECU and tuning BIN files. (software is in russian though so best of luck with using it.)
-     - images.rar=pictures of how to modify the ECU hardware for live data logging and add the ability to use LC-1 for lambda input.(picture comments are originally in russian and converted them to english with google translate)
-     - TunerPro RT v5 - G60 3 Ignition Map (Marc G60T 2014).xdf=3 timing map XDF from a user on ecuconnections forum
-
-
-# G40/G60 ECU Binary Decompiling
-
+# How to decompile a Digifant ECU with IDAPro
 
 It uses a Motorola MC68HC11A1 cpu which according to Motorola specs this cpu has disabled built in ROM, so I suspect that 100% of program resides on EPROM along with all maps.
 
@@ -159,20 +49,14 @@ For example, the reset irq vector address is @7FFE: 54AA.
 With the D key, you can switch between 8 and 16 bit data. 
 
 ```
-
-
 RESERVED:7FFE                 fcb $54
 RESERVED:7FFF                 fcb $AA ; ¬
-
 ```
 
 Change address 7FFE to 16bit value and press Enter.
 
 ```
-
-
 RESERVED:7FFE                 fdb $54AA
-
 ```
 
 IDA should now jump to address 54AA. 
@@ -180,8 +64,6 @@ IDA should now jump to address 54AA.
 Press C to tell IDA that this is code and it will be exposed.
 
 ```
-
-
 RESERVED:54AA ; ---------------------------------------------------------------------------
 RESERVED:54AA                 lds     #$1FF
 RESERVED:54AD                 ldaa    #$B
@@ -207,14 +89,11 @@ RESERVED:54DE                 ldaa    byte_57
 RESERVED:54E0                 cmpa    #$16
 RESERVED:54E2                 beq     loc_54F5
 RESERVED:54E4                 ldx     #$6A4
-
 ```
 
 Repeat this for all IRQ vectors. IRQ vectors are located starting from address 7FD6 (in standard 1 ignition file) and are written on 16bit values
 
 ```
-
-
 RESERVED:7FD6                 fdb $4C85
 RESERVED:7FD8                 fdb $76DB
 RESERVED:7FDA                 fdb $76DB
@@ -331,106 +210,6 @@ The ISV allows the ability to bleed off boost, at lower RPM.
 In triple map file 636 it lives at x481C. It is RPM vs MAP signal and controls the allowed boost with knock (There is also a map for boost cut with knock at x482D). There is also additional ISV boost control stored at x483E, I still need to work out what this is for.
 Apparantly in 3 map versions of the software, boost is reduced as at high-rpms along with fuel reduction to help the G-lader from destruction as the air oscillates.
 ```
-
-## G60 Triple Timing Maps Mods - Digilag, OpenLoop Lambda, ISV Disable
-
-
-### disable digilag g60 triple timing map :-
-
-```
-x4433 change 01 00 to 00 00
-x4435 change 03 00 to 00 00
-```
-
-Code excerpt - these two operations will be turned in nop (no operation)
-
-```
-RESERVED:4433 const_DelayWOT_lt3149rpm:fdb $100       ; DATA XREF: WOTInitialEnrichment+88r
-RESERVED:4433                                         ; Delayed entry into full power mode at speeds <3149rpm
-RESERVED:4435 const_DelayWOT_gt3149rpm:fdb $300       ; DATA XREF: WOTInitialEnrichment:loc_63C3r
-RESERVED:4435                                         ; Delayed entry into the full-power mode when speed> 3149rpm
-```
-
-### disable lambda sensor for open loop tuning g60 triple map
-```
-x6269 change BD 6D 07 to 01 01 01
-```
-
-### disable isv - (possibly for boost control)
-```
-x6287 change BD 66 0C to 01 01 01
-```
-
-## SNS G60 Digilag removal analysis
-
-You use the load pressure to skip the switch query. take a look at this jump table: 
-```
-RESERVED: 624E jsr sub_6336 
-RESERVED: 6251 jsr sub_4E01 
-RESERVED: 6254 jsr sub_69C6 
-RESERVED: 6257 jsr sub_6981 
-RESERVED: 625A jsr sub_6916 
-RESERVED: 625D jsr sub_6A06 
-RESERVED: 6260 jsr sub_6141 
-RESERVED: 6263 jsr sub_6A4F 
-RESERVED: 6266 jsr sub_579F 
-RESERVED: 6269 jsr sub_6D07; here is where the code will be inserted, a seperate branch will be called, and then will return to 6D07 when complete allowing the code to continue 
-RESERVED: 626C jsr nullsub_1 
-RESERVED: 626F jsr sub_6B28 
-RESERVED: 6272 jsr sub_6EAF 
-RESERVED: 6275 jsr sub_6A55 
-RESERVED: 6278 jsr sub_6B65 
-RESERVED: 627B jsr sub_6B84 
-RESERVED: 627E ldd byte_54 
-RESERVED: 6280 std byte_48 
-RESERVED: 6282 bsr sub_628E 
-RESERVED: 6284 jsr sub_6C39 
-RESERVED: 6287 jsr sub_660C 
-RESERVED: 628A jsr sub_62B6 
-RESERVED: 628D rts 
-```
-Updated code:
-```
-RESERVED: 624B jsr sub_690E 
-RESERVED: 624E jsr sub_6336 
-RESERVED: 6251 jsr sub_4E01 
-RESERVED: 6254 jsr sub_69C6 
-RESERVED: 6257 jsr sub_6981 
-RESERVED: 625A jsr sub_6916 
-RESERVED: 625D jsr sub_6A06 
-RESERVED: 6260 jsr sub_6141 
-RESERVED: 6263 jsr sub_6A4F 
-RESERVED: 6266 jsr sub_579F 
-RESERVED: 6269 jsr sub_5D00 change made here 
-RESERVED: 626C jsr nullsub_1 
-RESERVED: 626F jsr sub_6B28 
-RESERVED: 6272 jsr sub_6EAF 
-RESERVED: 6275 jsr sub_6A55 
-RESERVED: 6278 jsr sub_6B65 
-RESERVED: 627B jsr sub_6B84 
-RESERVED: 627B jsr sub_6B84 
-RESERVED: 627E ldd byte_54 
-RESERVED: 6280 std byte_48 
-RESERVED: 6282 bsr sub_628E 
-RESERVED: 6284 jsr sub_6C39 
-RESERVED: 6287 jsr sub_660C 
-RESERVED: 628A jsr sub_62B6 
-RESERVED: 628D rts
-```
-jumped out DA: 
-```
-ldaa byte_1 (charge pressure query) 
-cmpa # $ 75; 'u' (comparative) 
-bcc locret_5D0C 
-jmp loc_6D07; jump to the original routine 
-; -------------------------------------------------- ------------------------- 
-fcb $ 39; 9 
-fcb $ 39; 9; only filling material 
-fcb $ 39; 9 
-; -------------------------------------------------- --------------------RESERVED: 5D0C rts; CODE XREF: sub_5D00 + 4 j; 'abbreviation' 
-```
-
-with cmpa # $ XX you can set the starting MAP pressure from which the lambda is skipped. or with another mapsensor you have to change accordingly. 
 
 
 ## SNS G40 Digilag custom code
