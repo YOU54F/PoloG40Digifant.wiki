@@ -123,41 +123,47 @@ RESERVED:7FFE                 fdb $54AA
 ## Map Locations
 
 ```
-Ignition x4004->x4103 (16x16)
-Fuel x4104->x4203 256 x 8 (16x16)
-RPM Scalar x420C->x422B 16 x 1 (16 bit words, hi byte first) rpm =  15000000 / value
-Coil Dwell Time x422C->x423B
-Knock Multiplier x424C->x425B
-Knock Retard Rate x425C->x426B
-Knock Decay Rate x426C->x427B
-Minimum MAP for Knock Retard x427C->x428B
-Advance vs Coolant Temp x428C->x429B
-Idle Advance Time x429D->x42AC (wrong)
-Idle Ignition Low Limit  x429F->x42AE (wrong)
-Idle Ignition High Limit x42A5->x42B4 (wrong)
-Choke x42CD->x42DC (wrong)
-ECT Temperature Compensation 1 x42DD->x42EC
-IAT Temperature Compensation x42EE->x42FD
-ECT Temperature Compensation 2 x42FF->x430E
-Startup Enrichment x4310->x431F
-Startup Enrichment vs ECT x4332->x4341
-Battery Compensation x4343->x4352
-Antilog table? x4344->x4353
-Accel Enrichment Minimum Delta Map x4365->x4374
-Accel Enrichment vs ECT x4375->x4384
-Accel Enrichment Adder vs ECT x4386->x4395
-Lambda Upswing x43DA->x4319
-Lambda Downswing x441A->x4459
-Startup ISV vs ECT x4434->x4443
-Coolant Temperature vs Idle x443B->x445A
-Lambda Decay x445A->x4469
-Boost Cut (No Knock) x44D9->x44E8
-Boost Cut (Knock) x44EE->x44FD
-ISV Boost Control x44FF->x450E 
-WOT Initial Enrichment x450B->x451B
-Idle Ignition x4520->x452F
-CO Adjustment vs MAP x4562->x4571
-Rev Limit x5BC2->x5BC3
+Ignition 	x4004->x4103
+Fuel 	x4104->x4203
+RPM Scalar 	x420C->x422B
+Coil Dwell Time	x422C->x423B
+Maximum Advance	x423C->x424B
+Knock Multiplier	x424C->x425B
+Knock Retard Rate 	x425C->x426B
+Knock Decay Rate	x426C->x427B
+Minimum MAP for Knock Retard 	x428C->x429B
+Advance vs Coolant Temp 	x429C->x429C
+Idle Advance Time	x42AD->x42BC
+Idle Ignition Low Limit	x42CD->x42DC
+Idle Ignition High Limit	x42BD->x42CC
+Choke / Warmup Enrichment	x42DD->x42EC
+ECT Temperature Compensation 1 	x42FF->x430E
+IAT Temperature Compensation	x42EE->x42FD
+ECT Temperature Compensation 2	x4310->x431F
+Startup Enrichment 	x4321->4330
+Startup Enrichment vs ECT	x4332->x4341
+Battery Compensation 	x4343->x4352
+Antilog - Injector Delay	x4354->4363
+Accel Enrichment Minimum Delta Map 	x4365->x4374
+Accel Enrichment vs ECT	x4375->x4384
+Accel Enrichment Adder vs ECT 	x4386->x4396
+Accel Enrichment Adder vs ECT 2	x4397->x43A7
+Pressure Raise Enrichment vs ECT	x43A8->x43B8
+Ignition_Related1	x43B9->x43C8
+Hot Start Enrichment	x43C9->x43D9
+Lambda Upswing	x43DA->x4319
+Lambda Downswing 	x441A->x4459
+Startup ISV vs ECT	x446a->x4479
+Coolant Temperature vs Idle 	
+Lambda Delay	x445A->x4469
+Boost Cut (No Knock) 	x450F->x4519
+Boost Cut (Knock) 	x4520->x4530
+ISV Boost Control 	x4531->x4540
+WOT Initial Enrichment 	x4541->x4551
+Idle Ignition 	x4478->x449A
+CO Adjustment vs MAP 	x4562->x4572
+Rev Limit	x5BC2->x5BC3
+	
 ```
 
 ## Ignition
