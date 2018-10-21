@@ -1,46 +1,47 @@
 ## Map Locations
 
-|Map Table|Location_G40|
-|----|----|
-| Ignition |	x4004->x4103|
-| Fuel |	x4104->x4203|
-| RPM Scalar |	x420C->x422B|
-| Coil Dwell Time|	x422C->x423B|
-|Maximum Advance|	x423C->x424B|
-|Knock Multiplier|	x424C->x425B|
-|Knock Retard Rate |	x425C->x426B|
-|Knock Decay Rate|	x426C->x427B|
-|Minimum MAP for Knock Retard |	x428C->x429B|
-|Advance vs Coolant Temp |	x429C->x429C|
-|Idle Advance Time|	x42AD->x42BC|
-|Idle Ignition Low Limit|	x42CD->x42DC|
-|Idle Ignition High Limit	  | x42BD->x42CC|
-|Choke / Warmup Enrichment	  | x42DD->x42EC|
-|ECT Temperature Compensation 1 	  | x42FF->x430E|
-|IAT Temperature Compensation	  | x42EE->x42FD|
-|ECT Temperature Compensation 2	  | x4310->x431F|
-|Startup Enrichment 	         |  x4321->4330|
-|Startup Enrichment vs ECT	  | x4332->x4341|
-|Battery Compensation 	          | x4343->x4352|
-|Antilog - Injector Delay	 |  x4354->4363|
-|Accel Enrichment Minimum Delta Map| x4365->x4374|
-|Accel Enrichment vs ECT|	x4375->x4384|
-|Accel Enrichment Adder vs ECT |	x4386->x4396|
-|Accel Enrichment Adder vs ECT 2|	x4397->x43A7|
-|Pressure Raise Enrichment vs ECT|	x43A8->x43B8|
-Ignition_Related1|	x43B9->x43C8|
-|Hot Start Enrichment|	x43C9->x43D9|
-|Lambda Upswing|	x43DA->x4319|
-|Lambda Downswing |	x441A->x4459|
-|Startup ISV vs ECT|	x446a->x4479|
-|Lambda Delay|	x445A->x4469|
-|Boost Cut (No Knock) |	x450F->x4519|
-|Boost Cut (Knock) |	x4520->x4530|
-|ISV Boost Control |	x4531->x4540|
-|WOT Initial Enrichment |	x4541->x4551|
-|Idle Ignition |	x447B->x449A|
-|CO Adjustment vs MAP |	x4562->x4572|
-|Rev Limit|	x5BC2->x5BC3|
+|Map Table|Location_G40|Size|
+|----|----|----|
+| Ignition |	x4004->x4103| 16 x 16 |
+| Fuel |	x4104->x4203| 16 x 16 |
+| RPM Scalar |	x420C->x422B| 16 x 1, 16bit values) |
+| Coil Dwell Time|	x422C->x423B| 16 x 1 |
+|Maximum Advance|	x423C->x424B| 16 x 1 |
+|Knock Multiplier|	x424C->x425B| 16 x 1 |
+|Knock Retard Rate |	x425C->x426B| 16 x 1 |
+|Knock Decay Rate|	x426C->x427B| 16 x 1 |
+|Minimum MAP for Knock Retard |	x428C->x429B| 16 x 1 |
+|Advance vs Coolant Temp |	x429C->x429C| 17 x 1 |
+|Idle Advance Time|	x42AD->x42BC| 16 x 1 |
+|Idle Ignition Low Limit|	x42CD->x42DC| 16 x 1 |
+|Idle Ignition High Limit	  | x42BD->x42CC| 16 x 1 |
+| Warmup Enrichment	  | x42DD->x42EC| 17 x 1 |
+|ECT Temperature Compensation 1 	  | x42FF->x430E| 17 x 1 |
+|IAT Temperature Compensation	  | x42EE->x42FD| 17 x 1 |
+|ECT Temperature Compensation 2	  | x4310->x431F| 17 x 1 |
+|Startup Enrichment 	         |  x4321->4330| 17 x 1 |
+|Startup Enrichment vs ECT	  | x4332->x4341| 17 x 1 |
+|Battery Compensation 	          | x4343->x4352| 17 x 1 |
+|Antilog - Injector Delay	 |  x4354->4363| 17 x 1 |
+|Accel Enrichment Minimum Delta Map| x4365->x4374| 16 x 1 |
+|Accel Enrichment vs ECT|	x4375->x4384| 17 x 1 |
+|Accel Enrichment Adder vs ECT |	x4386->x4396| 17 x 1 |
+|Accel Enrichment Adder vs ECT 2|	x4397->x43A7| 17 x 1 |
+|Pressure Raise Enrichment vs ECT|	x43A8->x43B8| 17 x 1 |
+Ignition_Related1|	x43B9->x43C8| 16 x 1 |
+|Hot Start Enrichment|	x43C9->x43D9| 16 x 1 |
+|Lambda Upswing|	x43DA->x4319| 16 x 4 |
+|Lambda Downswing |	x441A->x4459| 16 x 4 |
+|Startup ISV vs ECT|	x446a->x4479| 17 x 1 |
+|Lambda Delay|	x445A->x4469| 16 x 1 |
+|Boost Cut (No Knock) |	x450F->x4519| 17 x 1 |
+|Boost Cut (Knock) |	x4520->x4530| 17 x 1 |
+|ISV Boost Control |	x4531->x4540| 16 x 1 |
+|WOT Enrichment |	x4541->x4551| 17 x 1 |
+|WOT Initial Enrichment |	x4573->x4599| 9 x 5 |
+|Idle Ignition |	x447B->x449A| 16 x 1 (16bit) 
+|CO Adjustment vs MAP |	x4562->x4572| 17 x 1 |
+|Rev Limit|	x5BC2->x5BC3| 16 byte hi-lo |
 	
 
 ## Ignition
