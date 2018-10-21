@@ -138,3 +138,18 @@ RESERVED:59CD end_:                                   ; CODE XREF: Switches_XX_a
 RESERVED:59CD                 bra     end             ; Branch always
 RESERVED:59CF ; ---------------------------------------------------------------------------
 ```
+
+# Reduce boost cut by ISV?
+
+ISV related, top stock, modified bottom
+```
+x450B->x451F - address location
+ 01 01 01 04 0C 0E 13 18  1D 23 28 30 3A 40 6C 88
+ 01 01 01 04 0C 0E 13 18  1D 23 28 30 3A 40 8C E6
+```
+Boost cut without knock, top stock, modified bottom
+```
+x450F->x4516
+ B0 B3 B6 BC C8 D0 D6 DE E9 FB FF FF FF FF FF FF
+ EB EE F1 F4 F7 FA FC FE FF FF FF FF FF FF FF FF
+```
