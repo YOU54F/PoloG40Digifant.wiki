@@ -12,7 +12,7 @@ A collation of technical information about the supercharged polo G40 and its Dig
   - [Load](https://github.com/YOU54F/PoloG40Digifant/wiki/G40-Map-Table-Locations-&-Info#load)
   - [Boost reduction by ISV](https://github.com/YOU54F/PoloG40Digifant/wiki/G40-Map-Table-Locations-&-Info#boost-reduction-by-isv)
 - [G60 Custom Code Analysis](https://github.com/YOU54F/PoloG40Digifant/wiki/G60-Custom-Code-Analysis)
-- [G40 Custom Custom Analysis](https://github.com/YOU54F/PoloG40Digifant/wiki/G40--Custom-Code-Analysis)
+- [G40 Custom Custom Analysis](https://github.com/YOU54F/PoloG40Digifant/wiki/G40-Custom-Code-Analysis)
 - [G40 Code Modifications](https://github.com/YOU54F/PoloG40Digifant/wiki/G40-Code-modifications)
    - [Skip Lambda Fuel Correction at a specified boost pressure](https://github.com/YOU54F/PoloG40Digifant/wiki/G40-Code-modifications#skip-lambda-fuel-correction-at-a-specified-boost-pressure)
    - [Remove delay when idle switch engaged
